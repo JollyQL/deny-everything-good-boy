@@ -292,7 +292,9 @@ def encode_png(canvas):
 
 
 def main():
+    # Draw, encode, then check the gate before writing anything.
     png = encode_png(draw())
+    # Gate: a whole PNG of at most 1 MiB at 1024 by 1024 pixels.
     assert len(png) <= 1024 * 1024, f"{len(png)} bytes, gate is 1 MiB"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.png", "wb") as f:
